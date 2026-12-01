@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>New task</h1>
+{% if is_valid==False %} <!-- za da ne priema string-->
+    <p style="color:red">{{ error_text }}</p>
+{% endif %}
+<form method="post">
+  <label for="title">Title</label>
+  <input id="title" name="title" value="{{ values.get('title', '') }}"><br>
+  <label for="subject">Subject</label>
+  <input id="subject" name="subject" value="{{ values.get('subject', '') }}"><br>
+  <label for="description">Description</label>
+  <textarea id="description" name="description">{{ values.get('description', '') }}</textarea><br>
+  <button type="submit">Create</button>
+</form>
+{% endblock %}

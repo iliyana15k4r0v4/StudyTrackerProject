@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tasks</h1>
+{% if tasks %}
+  <ul>
+    {% for t in tasks %}
+      <li><a href="{{ url_for('detail', task_id=t['id']) }}">{{ t['title'] }}</a> ({{ t['subject'] }})</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No tasks yet. <a href="{{ url_for('create') }}">Create your first task</a>.</p>
+{% endif %}
+{% endblock %}
